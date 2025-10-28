@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- AI Event Log Tree View -->
+        <record id="view_ai_event_log_tree" model="ir.ui.view">
+            <field name="name">ai.event.log.tree</field>
+            <field name="model">ai.event.log</field>
+            <field name="arch" type="xml">
+                <tree string="AI Event Logs" create="false" edit="false">
+                    <field name="create_date"/>
+                    <field name="event_name"/>
+                    <field name="status"/>
+                    <field name="processing_time"/>
+                    <field name="model_name"/>
+                    <field name="user_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- AI Event Log Form View -->
+        <record id="view_ai_event_log_form" model="ir.ui.view">
+            <field name="name">ai.event.log.form</field>
+            <field name="model">ai.event.log</field>
+            <field name="arch" type="xml">
+                <form string="AI Event Log" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="event_name"/>
+                                <field name="status"/>
+                                <field name="processing_time"/>
+                                <field name="model_name"/>
+                            </group>
+                            <group>
+                                <field name="create_date"/>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Event Data">
+                                <field name="event_data"/>
+                            </page>
+                            <page string="AI Response">
+                                <field name="ai_response"/>
+                            </page>
+                            <page string="Error Details" attrs="{'invisible': [('status', '!=', 'error')]}">
+                                <field name="error_message"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- AI Event Log Action -->
+        <record id="action_ai_event_log" model="ir.actions.act_window">
+            <field name="name">AI Event Logs</field>
+            <field name="res_model">ai.event.log</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

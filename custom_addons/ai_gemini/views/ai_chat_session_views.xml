@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Placeholder views for AI Chat Session -->
+        <record id="view_ai_chat_session_tree" model="ir.ui.view">
+            <field name="name">ai.chat.session.tree</field>
+            <field name="model">ai.chat.session</field>
+            <field name="arch" type="xml">
+                <tree string="AI Chat Sessions">
+                    <field name="user_id"/>
+                    <field name="session_id"/>
+                    <field name="message_count"/>
+                    <field name="last_activity"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_ai_chat_session" model="ir.actions.act_window">
+            <field name="name">AI Chat Sessions</field>
+            <field name="res_model">ai.chat.session</field>
+            <field name="view_mode">tree</field>
+        </record>
+    </data>
+</odoo>

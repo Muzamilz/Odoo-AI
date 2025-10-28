@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- AI Configuration Form View -->
+        <record id="view_ai_configuration_form" model="ir.ui.view">
+            <field name="name">ai.configuration.form</field>
+            <field name="model">ai.configuration</field>
+            <field name="arch" type="xml">
+                <form string="AI Configuration">
+                    <header>
+                        <button name="test_configuration" string="Test Configuration" type="object" class="btn-primary"/>
+                        <button name="reset_usage_statistics" string="Reset Statistics" type="object" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_ai_event_log)d" type="action" class="oe_stat_button" icon="fa-list-alt">
+                                <field name="total_requests" widget="statinfo" string="Total Requests"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Configuration Name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="is_default"/>
+                                <field name="sequence"/>
+                            </group>
+                            <group>
+                                <field name="last_used" readonly="1"/>
+                                <field name="created_by" readonly="1"/>
+                                <field name="last_modified_by" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="API Configuration">
+                                <group>
+                                    <group>
+                                        <field name="api_key" password="True"/>
+                                        <field name="model_name"/>
+                                    </group>
+                                    <group>
+                                        <field name="max_tokens"/>
+                                        <field name="temperature"/>
+                                        <field name="top_p"/>
+                                        <field name="top_k"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Rate Limiting">
+                                <group>
+                                    <group>
+                                        <field name="max_requests_per_minute"/>
+                                        <field name="max_requests_per_day"/>
+                                    </group>
+                                    <group>
+                                        <field name="max_retry_attempts"/>
+                                        <field name="base_retry_delay"/>
+                                        <field name="max_retry_delay"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Features">
+                                <group>
+                                    <group>
+                                        <field name="enable_chat"/>
+                                        <field name="enable_event_hooks"/>
+                                        <field name="enable_insights"/>
+                                    </group>
+                                    <group>
+                                        <field name="enable_audit_logging"/>
+                                        <field name="content_filter_level"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Statistics">
+                                <group>
+                                    <group>
+                                        <field name="total_requests" readonly="1"/>
+                                        <field name="successful_requests" readonly="1"/>
+                                        <field name="failed_requests" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="configuration_notes" placeholder="Add any configuration notes here..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- AI Configuration Tree View -->
+        <record id="view_ai_configuration_tree" model="ir.ui.view">
+            <field name="name">ai.configuration.tree</field>
+            <field name="model">ai.configuration</field>
+            <field name="arch" type="xml">
+                <tree string="AI Configurations">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="model_name"/>
+                    <field name="is_default"/>
+                    <field name="active"/>
+                    <field name="total_requests"/>
+                    <field name="last_used"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- AI Configuration Action -->
+        <record id="action_ai_configuration" model="ir.actions.act_window">
+            <field name="name">AI Configurations</field>
+            <field name="res_model">ai.configuration</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first AI configuration!
+                </p>
+                <p>
+                    Configure your Google Gemini API settings to enable AI features in your Odoo system.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main AI Menu -->
+        <menuitem id="menu_ai_gemini_root" 
+                  name="AI Gemini" 
+                  sequence="100" 
+                  web_icon="ai_gemini,static/description/icon.png"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_ai_configuration" 
+                  name="Configuration" 
+                  parent="menu_ai_gemini_root" 
+                  sequence="10"/>
+
+        <menuitem id="menu_ai_configuration_main" 
+                  name="AI Configurations" 
+                  parent="menu_ai_configuration" 
+                  action="action_ai_configuration" 
+                  sequence="10"/>
+
+        <menuitem id="menu_ai_compliance_settings" 
+                  name="Compliance Settings" 
+                  parent="menu_ai_configuration" 
+                  action="action_ai_compliance_settings" 
+                  sequence="20"/>
+
+        <menuitem id="menu_ai_data_anonymization_rule" 
+                  name="Anonymization Rules" 
+                  parent="menu_ai_configuration" 
+                  action="action_ai_data_anonymization_rule" 
+                  sequence="30"/>
+
+        <!-- Monitoring Menu -->
+        <menuitem id="menu_ai_monitoring" 
+                  name="Monitoring" 
+                  parent="menu_ai_gemini_root" 
+                  sequence="20"/>
+
+        <menuitem id="menu_ai_event_log" 
+                  name="Event Logs" 
+                  parent="menu_ai_monitoring" 
+                  action="action_ai_event_log" 
+                  sequence="10"/>
+
+        <menuitem id="menu_ai_audit_log" 
+                  name="Audit Logs" 
+                  parent="menu_ai_monitoring" 
+                  action="action_ai_audit_log" 
+                  sequence="20"/>
+
+        <!-- Insights Menu -->
+        <menuitem id="menu_ai_insights" 
+                  name="AI Insights" 
+                  parent="menu_ai_gemini_root" 
+                  action="action_ai_insight" 
+                  sequence="30"/>
+
+        <!-- Chat Sessions Menu -->
+        <menuitem id="menu_ai_chat_sessions" 
+                  name="Chat Sessions" 
+                  parent="menu_ai_gemini_root" 
+                  action="action_ai_chat_session" 
+                  sequence="40"/>
+
+    </data>
+</odoo>

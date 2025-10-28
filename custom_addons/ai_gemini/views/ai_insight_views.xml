@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Placeholder views for AI Insights -->
+        <record id="view_ai_insight_tree" model="ir.ui.view">
+            <field name="name">ai.insight.tree</field>
+            <field name="model">ai.insight</field>
+            <field name="arch" type="xml">
+                <tree string="AI Insights">
+                    <field name="title"/>
+                    <field name="insight_type"/>
+                    <field name="priority"/>
+                    <field name="viewed"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_ai_insight" model="ir.actions.act_window">
+            <field name="name">AI Insights</field>
+            <field name="res_model">ai.insight</field>
+            <field name="view_mode">tree</field>
+        </record>
+    </data>
+</odoo>

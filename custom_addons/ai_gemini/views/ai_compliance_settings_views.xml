@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Placeholder views for AI Compliance Settings -->
+        <record id="view_ai_compliance_settings_tree" model="ir.ui.view">
+            <field name="name">ai.compliance.settings.tree</field>
+            <field name="model">ai.compliance.settings</field>
+            <field name="arch" type="xml">
+                <tree string="AI Compliance Settings">
+                    <field name="name"/>
+                    <field name="gdpr_enabled"/>
+                    <field name="data_retention_days"/>
+                    <field name="audit_level"/>
+                    <field name="auto_anonymize"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_ai_compliance_settings" model="ir.actions.act_window">
+            <field name="name">AI Compliance Settings</field>
+            <field name="res_model">ai.compliance.settings</field>
+            <field name="view_mode">tree</field>
+        </record>
+    </data>
+</odoo>
