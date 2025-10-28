@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Demo AI Configuration -->
+        <record id="demo_ai_configuration" model="ai.configuration">
+            <field name="name">Demo Gemini Configuration</field>
+            <field name="model_name">gemini-1.5-flash</field>
+            <field name="max_tokens">500</field>
+            <field name="temperature">0.5</field>
+            <field name="active">False</field>
+        </record>
+        
+        <!-- Demo AI Insights -->
+        <record id="demo_insight_sales" model="ai.insight">
+            <field name="title">Sales Performance Analysis</field>
+            <field name="content">&lt;p&gt;Based on recent sales data, there has been a 15% increase in order volume compared to last month. Key trends include:&lt;/p&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Higher demand for Product Category A&lt;/li&gt;
+                    &lt;li&gt;Improved conversion rates in the North region&lt;/li&gt;
+                    &lt;li&gt;Seasonal uptick in Q4 products&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;p&gt;Recommendation: Focus marketing efforts on Product Category A and expand inventory for Q4 seasonal items.&lt;/p&gt;</field>
+            <field name="insight_type">sales</field>
+            <field name="priority">medium</field>
+            <field name="viewed">False</field>
+        </record>
+        
+        <record id="demo_insight_crm" model="ai.insight">
+            <field name="title">Lead Conversion Opportunity</field>
+            <field name="content">&lt;p&gt;Analysis of recent CRM activity shows several high-value leads in the pipeline:&lt;/p&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;3 enterprise leads with potential value &gt; $50K&lt;/li&gt;
+                    &lt;li&gt;Average time in pipeline: 45 days&lt;/li&gt;
+                    &lt;li&gt;Conversion probability: 65%&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;p&gt;Recommendation: Schedule follow-up calls with enterprise leads and provide additional product demonstrations.&lt;/p&gt;</field>
+            <field name="insight_type">crm</field>
+            <field name="priority">high</field>
+            <field name="viewed">False</field>
+        </record>
+        
+        <!-- Demo Chat Session -->
+        <record id="demo_chat_session" model="ai.chat.session">
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="session_id">demo_session_001</field>
+            <field name="context_data">{"page": "sales.order", "model": "sale.order", "active_id": 1}</field>
+            <field name="message_count">3</field>
+            <field name="active">True</field>
+        </record>
+        
+        <!-- Demo Event Logs -->
+        <record id="demo_event_log_1" model="ai.event.log">
+            <field name="event_name">sale.order.created</field>
+            <field name="event_data">{"order_id": 1, "customer": "Demo Customer", "amount": 1500.00}</field>
+            <field name="ai_response">Order analysis: Medium-value order from existing customer. Standard processing recommended.</field>
+            <field name="processing_time">2.3</field>
+            <field name="status">success</field>
+        </record>
+        
+        <record id="demo_event_log_2" model="ai.event.log">
+            <field name="event_name">crm.lead.stage_changed</field>
+            <field name="event_data">{"lead_id": 1, "old_stage": "qualified", "new_stage": "proposition"}</field>
+            <field name="ai_response">Lead progression analysis: Positive movement to proposition stage. High conversion probability based on engagement metrics.</field>
+            <field name="processing_time">1.8</field>
+            <field name="status">success</field>
+        </record>
+        
+        <!-- Demo Compliance Settings -->
+        <record id="demo_compliance_settings" model="ai.compliance.settings">
+            <field name="gdpr_enabled">True</field>
+            <field name="data_retention_days">90</field>
+            <field name="audit_level">standard</field>
+            <field name="auto_anonymize">True</field>
+            <field name="consent_required">False</field>
+            <field name="compliance_officer_email">compliance@demo.com</field>
+        </record>
+        
+    </data>
+</odoo>

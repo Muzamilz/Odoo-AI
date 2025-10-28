@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Default AI Configuration Parameters -->
+        <record id="default_gemini_model" model="ir.config_parameter">
+            <field name="key">ai_gemini.default_model</field>
+            <field name="value">gemini-1.5-flash</field>
+        </record>
+        
+        <record id="default_max_tokens" model="ir.config_parameter">
+            <field name="key">ai_gemini.default_max_tokens</field>
+            <field name="value">1000</field>
+        </record>
+        
+        <record id="default_temperature" model="ir.config_parameter">
+            <field name="key">ai_gemini.default_temperature</field>
+            <field name="value">0.7</field>
+        </record>
+        
+        <record id="api_timeout" model="ir.config_parameter">
+            <field name="key">ai_gemini.api_timeout</field>
+            <field name="value">30</field>
+        </record>
+        
+        <record id="max_retries" model="ir.config_parameter">
+            <field name="key">ai_gemini.max_retries</field>
+            <field name="value">3</field>
+        </record>
+        
+        <record id="rate_limit_per_minute" model="ir.config_parameter">
+            <field name="key">ai_gemini.rate_limit_per_minute</field>
+            <field name="value">60</field>
+        </record>
+        
+        <!-- Cache Configuration -->
+        <record id="cache_ttl_responses" model="ir.config_parameter">
+            <field name="key">ai_gemini.cache_ttl_responses</field>
+            <field name="value">300</field>
+        </record>
+        
+        <record id="cache_ttl_business_data" model="ir.config_parameter">
+            <field name="key">ai_gemini.cache_ttl_business_data</field>
+            <field name="value">600</field>
+        </record>
+        
+        <!-- Event Hook Configuration -->
+        <record id="enable_sales_hooks" model="ir.config_parameter">
+            <field name="key">ai_gemini.enable_sales_hooks</field>
+            <field name="value">True</field>
+        </record>
+        
+        <record id="enable_crm_hooks" model="ir.config_parameter">
+            <field name="key">ai_gemini.enable_crm_hooks</field>
+            <field name="value">True</field>
+        </record>
+        
+        <record id="enable_chat_interface" model="ir.config_parameter">
+            <field name="key">ai_gemini.enable_chat_interface</field>
+            <field name="value">True</field>
+        </record>
+        
+        <!-- Security and Privacy Configuration -->
+        <record id="enable_data_anonymization" model="ir.config_parameter">
+            <field name="key">ai_gemini.enable_data_anonymization</field>
+            <field name="value">True</field>
+        </record>
+        
+        <record id="enable_audit_logging" model="ir.config_parameter">
+            <field name="key">ai_gemini.enable_audit_logging</field>
+            <field name="value">True</field>
+        </record>
+        
+        <record id="gdpr_compliance_mode" model="ir.config_parameter">
+            <field name="key">ai_gemini.gdpr_compliance_mode</field>
+            <field name="value">True</field>
+        </record>
+        
+        <!-- Performance Configuration -->
+        <record id="response_time_threshold" model="ir.config_parameter">
+            <field name="key">ai_gemini.response_time_threshold</field>
+            <field name="value">500</field>
+        </record>
+        
+        <record id="ai_task_timeout" model="ir.config_parameter">
+            <field name="key">ai_gemini.ai_task_timeout</field>
+            <field name="value">10</field>
+        </record>
+        
+        <!-- Default Data Anonymization Rules -->
+        <record id="anonymization_rule_email" model="ai.data.anonymization.rule">
+            <field name="name">Email Anonymization</field>
+            <field name="model_name">*</field>
+            <field name="field_name">email</field>
+            <field name="data_type">email</field>
+            <field name="anonymization_method">replace</field>
+            <field name="pattern">[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}</field>
+            <field name="replacement">user@example.com</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="anonymization_rule_phone" model="ai.data.anonymization.rule">
+            <field name="name">Phone Number Anonymization</field>
+            <field name="model_name">*</field>
+            <field name="field_name">phone</field>
+            <field name="data_type">phone</field>
+            <field name="anonymization_method">mask</field>
+            <field name="pattern">\+?[\d\s\-\(\)]{10,}</field>
+            <field name="replacement">XXX-XXX-XXXX</field>
+            <field name="active">True</field>
+        </record>
+        
+        <record id="anonymization_rule_name" model="ai.data.anonymization.rule">
+            <field name="name">Personal Name Anonymization</field>
+            <field name="model_name">*</field>
+            <field name="field_name">name</field>
+            <field name="data_type">name</field>
+            <field name="anonymization_method">replace</field>
+            <field name="pattern">.*</field>
+            <field name="replacement">Anonymous User</field>
+            <field name="active">True</field>
+        </record>
+        
+    </data>
+</odoo>

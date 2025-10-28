@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_configuration_admin,ai.configuration.admin,model_ai_configuration,base.group_system,1,1,1,1
+access_ai_configuration_user,ai.configuration.user,model_ai_configuration,base.group_user,1,0,0,0
+access_ai_event_log_admin,ai.event.log.admin,model_ai_event_log,base.group_system,1,1,1,1
+access_ai_event_log_user,ai.event.log.user,model_ai_event_log,base.group_user,1,0,0,0
+access_ai_chat_session_admin,ai.chat.session.admin,model_ai_chat_session,base.group_system,1,1,1,1
+access_ai_chat_session_user,ai.chat.session.user,model_ai_chat_session,base.group_user,1,1,1,1
+access_ai_insight_admin,ai.insight.admin,model_ai_insight,base.group_system,1,1,1,1
+access_ai_insight_user,ai.insight.user,model_ai_insight,base.group_user,1,1,0,0
+access_ai_audit_log_admin,ai.audit.log.admin,model_ai_audit_log,base.group_system,1,1,1,1
+access_ai_audit_log_user,ai.audit.log.user,model_ai_audit_log,base.group_user,1,0,0,0
+access_ai_data_anonymization_rule_admin,ai.data.anonymization.rule.admin,model_ai_data_anonymization_rule,base.group_system,1,1,1,1
+access_ai_data_anonymization_rule_user,ai.data.anonymization.rule.user,model_ai_data_anonymization_rule,base.group_user,1,0,0,0
+access_ai_compliance_settings_admin,ai.compliance.settings.admin,model_ai_compliance_settings,base.group_system,1,1,1,1
+access_ai_compliance_settings_user,ai.compliance.settings.user,model_ai_compliance_settings,base.group_user,1,0,0,0
