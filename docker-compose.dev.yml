@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./custom_addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+      - ./logs:/var/log/odoo
+      - odoo_data:/var/lib/odoo
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo_password
+      - DB_NAME=postgres
+      - ODOO_RC=/etc/odoo/odoo.conf
+    ports:
+      - "8069:8069"
+      - "8072:8072"  # Longpolling port
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - odoo_network
+    command: ["odoo", "--config=/etc/odoo/odoo.conf", "--dev=reload,qweb,werkzeug,xml"]
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo_password
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/pgdata
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    restart: unless-stopped
+    networks:
+      - odoo_network
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@example.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - odoo_network
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  odoo_data:
+  pgadmin_data:
+
+networks:
+  odoo_network:
+    driver: bridge

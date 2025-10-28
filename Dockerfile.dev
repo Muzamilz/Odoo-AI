@@ -1,0 +1,33 @@
+FROM odoo:17.0
+
+USER root
+
+# Install additional Python packages for AI integration
+RUN pip3 install --no-cache-dir \
+    google-generativeai \
+    openai \
+    requests \
+    python-dotenv \
+    pytest \
+    pytest-odoo
+
+# Install development tools
+RUN apt-get update && apt-get install -y \
+    git \
+    vim \
+    curl \
+    wget \
+    htop \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create logs directory
+RUN mkdir -p /var/log/odoo && chown odoo:odoo /var/log/odoo
+
+# Switch back to odoo user
+USER odoo
+
+# Set working directory
+WORKDIR /mnt/extra-addons
+
+# Expose ports
+EXPOSE 8069 8072
