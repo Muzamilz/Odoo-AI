@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Order Form View Extension -->
+    <record id="view_order_form_ai_analysis" model="ir.ui.view">
+        <field name="name">sale.order.form.ai.analysis</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add AI Analysis section after the order lines -->
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="AI Analysis" name="ai_analysis" attrs="{'invisible': [('ai_analysis_done', '=', False)]}">
+                    <group>
+                        <group string="AI Assessment">
+                            <field name="ai_analysis_done" invisible="1"/>
+                            <field name="ai_risk_level" readonly="1"/>
+                            <field name="high_value_flag" readonly="1"/>
+                        </group>
+                        <group string="Actions">
+                            <button name="action_trigger_ai_analysis" 
+                                    string="Trigger AI Analysis" 
+                                    type="object" 
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('ai_analysis_done', '=', True)]}"/>
+                            <button name="action_view_ai_insights" 
+                                    string="View AI Insights" 
+                                    type="object" 
+                                    class="btn-secondary"/>
+                        </group>
+                    </group>
+                    <group string="AI Summary">
+                        <field name="ai_summary" readonly="1" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+            
+            <!-- Add AI status indicators in the header -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_ai_insights" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-robot"
+                        attrs="{'invisible': [('ai_analysis_done', '=', False)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">AI Analysis</span>
+                        <span class="o_stat_value">
+                            <field name="ai_risk_level" readonly="1"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            
+            <!-- Add high-value and high-risk badges -->
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="alert alert-warning" attrs="{'invisible': [('high_value_flag', '=', False)]}">
+                    <strong>💰 High-Value Order:</strong> This order requires management attention.
+                </div>
+                <div class="alert alert-danger" attrs="{'invisible': [('ai_risk_level', '!=', 'high')]}">
+                    <strong>⚠️ High-Risk Order:</strong> Immediate review required.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sales Order Tree View Extension -->
+    <record id="view_quotation_tree_ai_analysis" model="ir.ui.view">
+        <field name="name">sale.order.tree.ai.analysis</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <!-- Add AI risk level column -->
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="ai_risk_level" optional="show"/>
+                <field name="high_value_flag" optional="hide"/>
+                <field name="ai_analysis_done" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sales Order Search View Extension -->
+    <record id="view_sales_order_filter_ai_analysis" model="ir.ui.view">
+        <field name="name">sale.order.search.ai.analysis</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <!-- Add AI-related filters -->
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter string="High Risk Orders" name="high_risk" domain="[('ai_risk_level', '=', 'high')]"/>
+                <filter string="High Value Orders" name="high_value" domain="[('high_value_flag', '=', True)]"/>
+                <filter string="AI Analyzed" name="ai_analyzed" domain="[('ai_analysis_done', '=', True)]"/>
+                <filter string="Pending AI Analysis" name="pending_analysis" domain="[('ai_analysis_done', '=', False)]"/>
+            </xpath>
+            
+            <!-- Add AI grouping options -->
+            <xpath expr="//group[@name='groupby']" position="inside">
+                <filter string="AI Risk Level" name="group_ai_risk" domain="[]" context="{'group_by': 'ai_risk_level'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- AI Analysis Dashboard Action -->
+    <record id="action_sale_order_ai_dashboard" model="ir.actions.act_window">
+        <field name="name">AI Sales Analysis Dashboard</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="domain">[('ai_analysis_done', '=', True)]</field>
+        <field name="context">{
+            'search_default_group_ai_risk': 1,
+            'search_default_high_risk': 1,
+            'search_default_high_value': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                AI Sales Analysis Dashboard
+            </p>
+            <p>
+                View and analyze sales orders that have been processed by AI.
+                Use filters to focus on high-risk or high-value orders that need attention.
+            </p>
+        </field>
+    </record>
+
+    <!-- High-Risk Orders Action -->
+    <record id="action_high_risk_orders" model="ir.actions.act_window">
+        <field name="name">High-Risk Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('ai_risk_level', '=', 'high')]</field>
+        <field name="context">{'search_default_high_risk': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No High-Risk Orders
+            </p>
+            <p>
+                Orders flagged as high-risk by AI analysis will appear here.
+                These orders require immediate attention and review.
+            </p>
+        </field>
+    </record>
+
+    <!-- High-Value Orders Action -->
+    <record id="action_high_value_orders" model="ir.actions.act_window">
+        <field name="name">High-Value Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('high_value_flag', '=', True)]</field>
+        <field name="context">{'search_default_high_value': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No High-Value Orders
+            </p>
+            <p>
+                Orders exceeding the high-value threshold will appear here.
+                These orders may require management approval or special handling.
+            </p>
+        </field>
+    </record>
+</odoo>

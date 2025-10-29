@@ -63,5 +63,59 @@
                   action="action_ai_chat_session" 
                   sequence="40"/>
 
+        <!-- Sales Analysis Menu -->
+        <menuitem id="menu_ai_sales_analysis" 
+                  name="Sales Analysis" 
+                  parent="menu_ai_gemini_root" 
+                  sequence="50"/>
+
+        <menuitem id="menu_ai_sales_dashboard" 
+                  name="AI Sales Dashboard" 
+                  parent="menu_ai_sales_analysis" 
+                  action="action_sale_order_ai_dashboard" 
+                  sequence="10"/>
+
+        <menuitem id="menu_high_risk_orders" 
+                  name="High-Risk Orders" 
+                  parent="menu_ai_sales_analysis" 
+                  action="action_high_risk_orders" 
+                  sequence="20"/>
+
+        <menuitem id="menu_high_value_orders" 
+                  name="High-Value Orders" 
+                  parent="menu_ai_sales_analysis" 
+                  action="action_high_value_orders" 
+                  sequence="30"/>
+
+        <!-- CRM Analysis Menu -->
+        <menuitem id="menu_ai_crm_analysis" 
+                  name="CRM Analysis" 
+                  parent="menu_ai_gemini_root" 
+                  sequence="60"/>
+
+        <menuitem id="menu_ai_lead_dashboard" 
+                  name="AI Lead Dashboard" 
+                  parent="menu_ai_crm_analysis" 
+                  action="action_crm_lead_ai_dashboard" 
+                  sequence="10"/>
+
+        <menuitem id="menu_high_probability_leads" 
+                  name="High-Probability Leads" 
+                  parent="menu_ai_crm_analysis" 
+                  action="action_high_probability_leads" 
+                  sequence="20"/>
+
+        <menuitem id="menu_stagnant_leads" 
+                  name="Stagnant Leads" 
+                  parent="menu_ai_crm_analysis" 
+                  action="action_stagnant_leads" 
+                  sequence="30"/>
+
+        <menuitem id="menu_low_probability_leads" 
+                  name="Low-Probability Leads" 
+                  parent="menu_ai_crm_analysis" 
+                  action="action_low_probability_leads" 
+                  sequence="40"/>
+
     </data>
 </odoo>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CRM Lead Form View Extension -->
+    <record id="view_crm_lead_form_ai_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.form.ai.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add AI Analysis tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Analysis" name="ai_analysis" attrs="{'invisible': [('ai_analysis_done', '=', False)]}">
+                    <group>
+                        <group string="AI Assessment">
+                            <field name="ai_analysis_done" invisible="1"/>
+                            <field name="ai_conversion_probability" readonly="1"/>
+                            <field name="stage_progression_score" readonly="1"/>
+                            <field name="days_in_current_stage" readonly="1"/>
+                        </group>
+                        <group string="Actions">
+                            <button name="action_trigger_ai_analysis" 
+                                    string="Trigger AI Analysis" 
+                                    type="object" 
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('ai_analysis_done', '=', True)]}"/>
+                            <button name="action_view_ai_insights" 
+                                    string="View AI Insights" 
+                                    type="object" 
+                                    class="btn-secondary"/>
+                        </group>
+                    </group>
+                    
+                    <group string="AI Risk Factors" attrs="{'invisible': [('ai_risk_factors', '=', False)]}">
+                        <field name="ai_risk_factors" readonly="1" nolabel="1"/>
+                    </group>
+                    
+                    <group string="AI Opportunities" attrs="{'invisible': [('ai_opportunities', '=', False)]}">
+                        <field name="ai_opportunities" readonly="1" nolabel="1"/>
+                    </group>
+                    
+                    <group string="AI Recommended Actions" attrs="{'invisible': [('ai_next_actions', '=', False)]}">
+                        <field name="ai_next_actions" readonly="1" nolabel="1"/>
+                    </group>
+                    
+                    <group string="AI Stage Analysis" attrs="{'invisible': [('ai_stage_analysis', '=', False)]}">
+                        <field name="ai_stage_analysis" readonly="1" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+            
+            <!-- Add AI status indicators in the header -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_ai_insights" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-robot"
+                        attrs="{'invisible': [('ai_analysis_done', '=', False)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">AI Analysis</span>
+                        <span class="o_stat_value">
+                            <field name="ai_conversion_probability" readonly="1"/>%
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            
+            <!-- Add AI insights in the main form -->
+            <xpath expr="//field[@name='probability']" position="after">
+                <field name="ai_conversion_probability" 
+                       attrs="{'invisible': [('ai_analysis_done', '=', False)]}"
+                       readonly="1"
+                       string="AI Probability"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- CRM Lead Tree View Extension -->
+    <record id="view_crm_lead_tree_ai_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.tree.ai.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <!-- Add AI analysis columns -->
+            <xpath expr="//field[@name='expected_revenue']" position="after">
+                <field name="ai_conversion_probability" optional="show" string="AI Probability"/>
+                <field name="stage_progression_score" optional="hide" string="Progression Score"/>
+                <field name="days_in_current_stage" optional="show" string="Days in Stage"/>
+                <field name="ai_analysis_done" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- CRM Lead Search View Extension -->
+    <record id="view_crm_lead_search_ai_analysis" model="ir.ui.view">
+        <field name="name">crm.lead.search.ai.analysis</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <!-- Add AI-related filters -->
+            <xpath expr="//filter[@name='assigned_to_me']" position="after">
+                <separator/>
+                <filter string="AI Analyzed" name="ai_analyzed" domain="[('ai_analysis_done', '=', True)]"/>
+                <filter string="Pending AI Analysis" name="pending_analysis" domain="[('ai_analysis_done', '=', False)]"/>
+                <filter string="High AI Probability" name="high_ai_probability" domain="[('ai_conversion_probability', '>=', 70)]"/>
+                <filter string="Low AI Probability" name="low_ai_probability" domain="[('ai_conversion_probability', '&lt;', 30)]"/>
+                <filter string="Stagnant Leads" name="stagnant_leads" domain="[('days_in_current_stage', '>', 30)]"/>
+            </xpath>
+            
+            <!-- Add AI grouping options -->
+            <xpath expr="//group[@name='groupby']" position="inside">
+                <filter string="AI Probability Range" name="group_ai_probability" domain="[]" context="{'group_by': 'ai_conversion_probability'}"/>
+                <filter string="Days in Stage" name="group_days_in_stage" domain="[]" context="{'group_by': 'days_in_current_stage'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- AI Lead Analysis Dashboard Action -->
+    <record id="action_crm_lead_ai_dashboard" model="ir.actions.act_window">
+        <field name="name">AI Lead Analysis Dashboard</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="domain">[('ai_analysis_done', '=', True)]</field>
+        <field name="context">{
+            'search_default_ai_analyzed': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                AI Lead Analysis Dashboard
+            </p>
+            <p>
+                View and analyze leads that have been processed by AI.
+                Use filters to focus on high-probability leads or identify stagnant opportunities.
+            </p>
+        </field>
+    </record>
+
+    <!-- High-Probability Leads Action -->
+    <record id="action_high_probability_leads" model="ir.actions.act_window">
+        <field name="name">High-Probability Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('ai_conversion_probability', '>=', 70)]</field>
+        <field name="context">{'search_default_high_ai_probability': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No High-Probability Leads
+            </p>
+            <p>
+                Leads with high AI-predicted conversion probability will appear here.
+                These leads should be prioritized for immediate follow-up.
+            </p>
+        </field>
+    </record>
+
+    <!-- Stagnant Leads Action -->
+    <record id="action_stagnant_leads" model="ir.actions.act_window">
+        <field name="name">Stagnant Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('days_in_current_stage', '>', 30)]</field>
+        <field name="context">{'search_default_stagnant_leads': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Stagnant Leads
+            </p>
+            <p>
+                Leads that have been in their current stage for more than 30 days will appear here.
+                These leads may need re-qualification or nurturing.
+            </p>
+        </field>
+    </record>
+
+    <!-- Low-Probability Leads Action -->
+    <record id="action_low_probability_leads" model="ir.actions.act_window">
+        <field name="name">Low-Probability Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('ai_conversion_probability', '&lt;', 30), ('ai_analysis_done', '=', True)]</field>
+        <field name="context">{'search_default_low_ai_probability': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Low-Probability Leads
+            </p>
+            <p>
+                Leads with low AI-predicted conversion probability will appear here.
+                Consider nurturing campaigns or re-qualification for these leads.
+            </p>
+        </field>
+    </record>
+</odoo>

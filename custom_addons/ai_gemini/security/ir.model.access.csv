@@ -13,3 +13,7 @@ access_ai_data_anonymization_rule_admin,ai.data.anonymization.rule.admin,model_a
 access_ai_data_anonymization_rule_user,ai.data.anonymization.rule.user,model_ai_data_anonymization_rule,base.group_user,1,0,0,0
 access_ai_compliance_settings_admin,ai.compliance.settings.admin,model_ai_compliance_settings,base.group_system,1,1,1,1
 access_ai_compliance_settings_user,ai.compliance.settings.user,model_ai_compliance_settings,base.group_user,1,0,0,0
+access_gemini_client_admin,gemini.client.admin,model_gemini_client,base.group_system,1,1,1,1
+access_gemini_client_user,gemini.client.user,model_gemini_client,base.group_user,1,0,0,0
+access_event_hook_manager_admin,event.hook.manager.admin,model_event_hook_manager,base.group_system,1,1,1,1
+access_event_hook_manager_user,event.hook.manager.user,model_event_hook_manager,base.group_user,1,0,0,0

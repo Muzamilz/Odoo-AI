@@ -49,6 +49,7 @@ Key Features:
         'security/ir.model.access.csv',
         'security/security.xml',
         'data/ai_configuration_data.xml',
+        'data/cron_jobs.xml',
         'views/ai_configuration_views.xml',
         'views/ai_event_log_views.xml',
         'views/ai_chat_session_views.xml',
@@ -56,6 +57,8 @@ Key Features:
         'views/ai_audit_log_views.xml',
         'views/ai_data_anonymization_rule_views.xml',
         'views/ai_compliance_settings_views.xml',
+        'views/sale_order_views.xml',
+        'views/crm_lead_views.xml',
         'views/menu_views.xml',
     ],
     'assets': {
